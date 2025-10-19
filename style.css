@@ -1,0 +1,22 @@
+/* Shared style - anonymous vibes */
+:root{--bg:#050607;--card:#0b0c0d;--accent:#00ff99;--muted:#9aa0a6;--glass:rgba(255,255,255,0.03)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#000,#07111a);color:#e6f7eb}
+.center{max-width:720px;margin:40px auto;text-align:center;padding:20px}
+.logo{width:120px;height:120px;border-radius:18px;border:2px solid rgba(255,255,255,0.04);background:linear-gradient(135deg,#081218,#0b0f13);padding:12px}
+.smalllogo{width:36px;height:36px;border-radius:8px;vertical-align:middle;margin-right:10px}
+.lead{color:var(--muted);margin-top:6px}
+.buttons{margin:18px 0}
+button{background:linear-gradient(135deg,#00ff99,#00a3ff);border:0;padding:10px 16px;border-radius:10px;color:#021;cursor:pointer;font-weight:600}
+.notice{margin-top:10px;color:#b6f3d6}
+
+.container{max-width:900px;margin:20px auto;padding:16px;display:grid;grid-template-columns:1fr;gap:16px}
+.composer textarea, .admin-controls textarea, .composer textarea{width:100%;height:120px;padding:12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,0.03);color:#eafaf1}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.toast{background:#032; color:var(--accent); padding:8px;border-radius:8px;margin-top:8px}
+
+.admin-grid{grid-template-columns:2fr 1fr}
+.msgcard{background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(255,255,255,0.02));border:1px solid rgba(0,255,153,0.08);padding:12px;border-radius:10px;margin-bottom:10px;cursor:pointer}
+.msgcard .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.preview{background:var(--card);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.admin-header, .app-header{display:flex;align-items:center;gap:8px;padding:12px 20px;background:transparent}
+@media(max-width:720px){.admin-grid{grid-template-columns:1fr}}

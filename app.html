@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MBBSanon — App</title>
+<link rel="manifest" href="manifest-app.json">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+  <header class="app-header"><img src="logo.png" class="smalllogo"> <h1>MBBSanon</h1></header>
+  <main class="container">
+    <section class="composer">
+      <textarea id="msg" placeholder="Type your anonymous message..." maxlength="500"></textarea>
+      <div class="row">
+        <span id="charCount">0/500</span>
+        <button id="sendBtn">Send anonymously</button>
+      </div>
+      <div id="toast" class="toast" style="display:none"></div>
+    </section>
+    <section class="announcements" id="announcements" style="display:none">
+      <h3>Admin updates</h3>
+      <div id="announceList"></div>
+    </section>
+  </main>
+
+<script type="module" src="main.js"></script>
+<script>
+// Simple client-side access control: only allow if installed or came from index
+function isStandalone(){ return (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true); }
+if(!isStandalone() && location.search.indexOf('allow=true') === -1){
+  // redirect back
+  location.href = 'index.html';
+}
+
+const ta = document.getElementById('msg');
+const count = document.getElementById('charCount');
+ta.addEventListener('input', ()=> count.textContent = ta.value.length + '/500');
+
+document.getElementById('sendBtn').addEventListener('click', async ()=>{
+  const text = ta.value.trim();
+  if(!text) return alert('Write a message first');
+  // main.js exposes sendMessage when loaded as module
+  try{
+    await window.MBBS.sendMessage(text);
+    ta.value=''; count.textContent='0/500';
+    const t = document.getElementById('toast'); t.textContent='Message sent anonymously'; t.style.display='block';
+    setTimeout(()=> t.style.display='none',2500);
+  }catch(e){
+    alert('Send failed: '+e.message);
+  }
+});
+</script>
+</body>
+</html>

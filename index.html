@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MBBSanon — Install</title>
+<link rel="manifest" href="manifest-app.json">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+  <div class="center">
+    <img src="logo.png" alt="MBBSanon logo" class="logo">
+    <h1>MBBSanon</h1>
+    <p class="lead">Say it freely. Learn together. Anonymous vibes.</p>
+
+    <div id="buttons" class="buttons">
+      <button id="installBtn" style="display:none">Install App</button>
+      <button id="launchAppBtn" style="display:none">Launch App</button>
+    </div>
+
+    <div id="success" class="notice" style="display:none">
+      ✅ App installed — check your home screen.
+    </div>
+
+    <div class="manual">
+      <h3>How to install manually</h3>
+      <ol>
+        <li>Open this page in your phone browser.</li>
+        <li><b>Android (Chrome):</b> Tap menu ⋮ → <i>Add to Home screen</i>.</li>
+        <li><b>iPhone (Safari):</b> Tap share icon → <i>Add to Home Screen</i>.</li>
+      </ol>
+    </div>
+  </div>
+
+<script>
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+const launchBtn = document.getElementById('launchAppBtn');
+const success = document.getElementById('success');
+
+// Wait for install prompt
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'inline-block';
+});
+
+// Handle install button
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const choice = await deferredPrompt.userChoice;
+  if (choice.outcome === 'accepted') {
+    success.style.display = 'block';
+    installBtn.style.display = 'none';
+    launchBtn.style.display = 'inline-block';
+  }
+  deferredPrompt = null;
+});
+
+// Detect standalone mode (already installed)
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+if (isStandalone()) {
+  installBtn.style.display = 'none';
+  launchBtn.style.display = 'inline-block';
+}
+
+// Launch app
+launchBtn.addEventListener('click', () => {
+  location.href = 'app.html';
+});
+</script>
+</body>
+</html>

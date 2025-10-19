@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Control Center</title>
+<link rel="manifest" href="manifest-admin.json">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+  <header class="admin-header"><img src="logo.png" class="smalllogo"> <h1>Control Center</h1></header>
+  <main class="container admin-grid">
+    <section class="admin-controls">
+      <h2>Broadcast to everyone</h2>
+      <textarea id="broadcastText" placeholder="Type announcement..."></textarea>
+      <div class="row">
+        <button id="broadcastBtn">Send Broadcast</button>
+      </div>
+      <hr/>
+      <h3>Messages received</h3>
+      <div id="messagesList">Loading…</div>
+    </section>
+    <aside class="preview">
+      <h3>Preview / Tools</h3>
+      <p>Click a card to download it as an image.</p>
+      <div id="previewArea"></div>
+    </aside>
+  </main>
+
+<script type="module" src="main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// Admin-only simple gating: prompt for a password (demo only)
+const adminPass = localStorage.getItem('mbbs_admin_pass');
+if(!adminPass){
+  const p = prompt('Enter admin pass (demo):');
+  if(!p){ alert('Admin only'); location.href='index.html'; }
+  localStorage.setItem('mbbs_admin_pass', p);
+}
+
+document.getElementById('broadcastBtn').addEventListener('click', async ()=>{
+  const txt = document.getElementById('broadcastText').value.trim();
+  if(!txt) return alert('Type a message');
+  try{
+    await window.MBBS.sendBroadcast(txt);
+    document.getElementById('broadcastText').value='';
+    alert('Broadcast queued (will be sent to users)');
+  }catch(e){
+    alert('Error: '+e.message);
+  }
+});
+
+// Download card as image
+document.getElementById('messagesList').addEventListener('click', async (e)=>{
+  const card = e.target.closest('.msgcard');
+  if(!card) return;
+  const clone = card.cloneNode(true);
+  clone.style.width='360px';
+  document.getElementById('previewArea').innerHTML='';
+  document.getElementById('previewArea').appendChild(clone);
+  const canvas = await html2canvas(clone, {backgroundColor: null});
+  const data = canvas.toDataURL('image/png');
+  const a = document.createElement('a'); a.href = data; a.download = 'message.png'; a.click();
+});
+</script>
+</body>
+</html>
